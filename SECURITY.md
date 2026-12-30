@@ -19,4 +19,4 @@ Secrets exist briefly in the memory of the local processes and can not be reliab
 
 ## Reporting
 
-Please use GitHub's private vulnerability reporting on this repository. Do not include real passwords.
+Open an issue that asks for a private contact, without the details of the problem. Never include real passwords.

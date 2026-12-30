@@ -62,7 +62,7 @@ On macOS, also allow the app that runs the server under **System Settings > Priv
 
 | | Unit tests | Real browser typing | Full flow with 1Password |
 | --- | --- | --- | --- |
-| Windows | Yes | Chrome, made-up password | **Not yet** |
+| Windows | Yes | Chrome: password field, wrong field, wrong address, cross-site frame (made-up password) | **Not yet** |
 | macOS | Yes (CI) | **Not yet** (CI only compiles the helper) | **Not yet** |
 
 ## License
