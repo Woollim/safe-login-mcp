@@ -1,0 +1,19 @@
+{
+  "name": "safe-login-mcp",
+  "version": "0.1.0",
+  "description": "Unofficial local MCP server that fills 1Password logins without showing the password to the AI (macOS and Windows).",
+  "type": "module",
+  "license": "MIT",
+  "os": ["darwin", "win32"],
+  "engines": { "node": ">=20" },
+  "bin": { "safe-login-mcp": "src/server.js" },
+  "files": ["src", "native", "scripts", "README.md", "README.ko.md", "SECURITY.md", "NOTICE", "LICENSE"],
+  "scripts": {
+    "build:mac": "node scripts/build-mac.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}
