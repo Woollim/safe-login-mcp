@@ -11,7 +11,7 @@ AI가 요청하면 1Password에 저장된 로그인을 브라우저에 대신 �
 1. AI가 로그인 칸을 클릭하고 `fill_login_field`를 호출합니다.
 2. 서버가 브라우저에서 실제 페이지 주소를 읽습니다. AI가 알려주는 주소는 믿지 않습니다.
 3. 1Password에 저장된 주소와 호스트가 정확히 같아야 합니다(`www.`는 무시). localhost를 빼고 HTTPS만 됩니다.
-4. **입력할 때마다** Windows Hello, Touch ID 또는 Mac 암호로 직접 승인합니다.
+4. **입력할 때마다** Windows Hello 또는 Touch ID로 직접 승인합니다. Mac 로그인 암호로는 승인할 수 없습니다.
 5. 1Password CLI로 값을 읽고, 페이지와 칸을 다시 확인한 뒤 바로 입력합니다. 클립보드는 쓰지 않습니다.
 
 비밀번호는 비밀번호 칸에만 입력하고, 다른 사이트의 프레임 안에 있는 칸은 거부합니다.
@@ -21,7 +21,7 @@ AI가 요청하면 1Password에 저장된 로그인을 브라우저에 대신 �
 - Node.js 20 이상
 - 1Password 데스크톱 앱과 [1Password CLI](https://developer.1password.com/docs/cli/get-started/). 앱의 **설정 > 개발자**에서 CLI 연동을 켜세요.
 - Windows: Windows Hello(PIN만 있어도 됨), Chrome·Edge·Brave 중 하나
-- Mac: Xcode Command Line Tools, Chrome·Edge·Brave·Safari 중 하나
+- Mac: Touch ID가 있는 Mac 또는 키보드, Xcode Command Line Tools, Chrome·Edge·Brave·Safari 중 하나
 
 ## 설치
 

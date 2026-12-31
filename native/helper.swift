@@ -96,13 +96,14 @@ func type(_ text: String, pid: pid_t, origin: String, requirePassword: Bool) thr
 
 func approve(_ message: String) throws {
   let context = LAContext()
+  context.localizedFallbackTitle = ""  // Touch ID only: hide the password button.
   var problem: NSError?
-  guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &problem) else {
-    throw Failure(message: "Touch ID or a Mac login password is required for approval.")
+  guard context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &problem) else {
+    throw Failure(message: "Touch ID is required for approval. Set it up in System Settings, or unlock it if it is locked.")
   }
   let done = DispatchSemaphore(value: 0)
   var approved = false
-  context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: message) { ok, _ in approved = ok; done.signal() }
+  context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: message) { ok, _ in approved = ok; done.signal() }
   guard done.wait(timeout: .now() + 100) == .success else { context.invalidate(); throw Failure(message: "Approval timed out.") }
   guard approved else { throw Failure(message: "The user did not approve.") }
 }
@@ -117,8 +118,8 @@ do {
         let action = request["action"] as? String else { throw Failure(message: "Invalid request.") }
   switch action {
   case "status":
-    let ready = LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
-    reply(["ok": true, "approval": "Touch ID / password: \(ready ? "Available" : "Unavailable"), Accessibility: \(AXIsProcessTrusted() ? "Allowed" : "Not allowed")"])
+    let ready = LAContext().canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil)
+    reply(["ok": true, "approval": "Touch ID: \(ready ? "Available" : "Unavailable"), Accessibility: \(AXIsProcessTrusted() ? "Allowed" : "Not allowed")"])
   case "inspect":
     let s = try inspect()
     reply(["ok": true, "window": String(s.pid), "urls": s.urls, "isPassword": s.isPassword, "isEditable": s.isEditable])

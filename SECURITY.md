@@ -6,7 +6,7 @@
 - Look-alike sites and wrong addresses claimed by the agent
 - Typing a password into a visible text field or a frame from another site
 - Other programs reading the password from the clipboard
-- Fills without a person: approval uses Windows Hello or macOS device authentication, and service-account, Connect and session tokens are removed from the CLI environment
+- Fills without a person: approval uses Windows Hello or Touch ID, and service-account, Connect and session tokens are removed from the CLI environment
 
 ## Does not protect against
 

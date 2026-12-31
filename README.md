@@ -11,7 +11,7 @@ A small local MCP server that lets an AI agent ask for a saved 1Password login t
 1. The agent clicks a login field and calls `fill_login_field`.
 2. The server reads the page address from the browser's accessibility tree. It does not trust an address given by the agent.
 3. The login must be saved in 1Password for exactly that host (`www.` is ignored). HTTPS is required, except for localhost.
-4. You approve **every fill** with Windows Hello, Touch ID or your Mac password.
+4. You approve **every fill** with Windows Hello or Touch ID. The Mac login password is not accepted.
 5. The value is read with the 1Password CLI. The page and field are checked again, then it is typed directly. The clipboard is not used.
 
 Passwords are typed only into password fields. Fields inside frames from another site are refused.
@@ -27,7 +27,7 @@ Passwords are typed only into password fields. Fields inside frames from another
 - Node.js 20+
 - 1Password desktop app and [1Password CLI](https://developer.1password.com/docs/cli/get-started/), with **Settings > Developer > Integrate with 1Password CLI** on
 - Windows: Windows Hello (a PIN is enough) and Chrome, Edge or Brave
-- macOS: Xcode Command Line Tools and Chrome, Edge, Brave or Safari
+- macOS: a Mac or keyboard with Touch ID, Xcode Command Line Tools, and Chrome, Edge, Brave or Safari
 
 ## Install
 
